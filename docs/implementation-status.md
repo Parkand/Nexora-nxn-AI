@@ -7,8 +7,8 @@ Build Release, locked restore and the preview CLI smoke passed on Windows with S
 | AC-01 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
 | AC-02 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
 | AC-03 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
-| AC-04 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
-| AC-05 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-04 | NOT_RUN | Domain checks in tests/PatchChecks cover deterministic control order, branches, joinAll/joinAny, skip and cycle rejection. Durable execution, subworkflows and retry budgets are outstanding. |
+| AC-05 | NOT_RUN | Signed issue payload, repository and installation binding checked locally. HTTP ingress, replay ledger, run creation and Cron remain unimplemented. |
 | AC-06 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
 | AC-07 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
 | AC-08 | NOT_RUN | Domain and CLI verified: atomic proposal rejection, protected/denied paths, original-byte hash, binary rejection, unified diff, candidate manifest and deterministic ordering. Run `dotnet run --project tests/PatchChecks`. Persisted ChangeSet/Artifact and server policy integration are missing; the end-to-end criterion has not run. |

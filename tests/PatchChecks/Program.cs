@@ -48,3 +48,24 @@ MustReject("INVALID_TEXT",()=>Candidate.Build(new Dictionary<string,byte[]>{{"sr
 var deleted = Candidate.Build(files,[new Operation("delete","src/A.cs",hash)],scope,true);
 if (deleted.Files.Count != 0 || deleted.Changes[0].AfterHash != null) throw new Exception("Incorrect deletion");
 Console.WriteLine("PASS deletion removes entry");
+ControlNode[] graph=[new("entry",ControlKind.Entry),new("choose",ControlKind.Branch),new("left",ControlKind.Step),
+    new("right",ControlKind.Step),new("join",ControlKind.JoinAny),new("finish",ControlKind.Finish)];
+Route[] routes=[new("entry","next","choose"),new("choose","true","left"),new("choose","false","right"),
+    new("left","next","join"),new("right","next","join"),new("join","next","finish")];
+var decisions=new Dictionary<string,bool>{{"choose",true}};
+var trace=ControlFlow.Compile(graph,routes.Reverse().ToArray()).Evaluate(decisions);
+if(trace.Single(item=>item.Node=="right").Active || !trace[^1].Active || trace.Single(item=>item.Node=="join").ActiveInputs.Single().From!="left")
+    throw new Exception("Incorrect branch or join");
+graph[4]=new("join",ControlKind.JoinAll);
+if(ControlFlow.Compile(graph,routes).Evaluate(decisions)[^1].Active) throw new Exception("Skipped input activated joinAll");
+MustReject("GRAPH_CYCLE",()=>ControlFlow.Compile([..graph,new("loop",ControlKind.Step)],[..routes,new("loop","next","loop")]));
+MustReject("MISSING_BRANCH_RESULT",()=>ControlFlow.Compile(graph,routes).Evaluate(new Dictionary<string,bool>()));
+Console.WriteLine("PASS branch, skip propagation and join");
+var secret=System.Security.Cryptography.RandomNumberGenerator.GetBytes(32);
+var payload=Encoding.UTF8.GetBytes("""{"action":"opened","repository":{"id":22},"installation":{"id":33},"issue":{"number":4}}""");
+var signature="sha256="+Convert.ToHexStringLower(System.Security.Cryptography.HMACSHA256.HashData(secret,payload));
+var delivery=Guid.NewGuid().ToString("D");
+if(GitHubWebhook.VerifyIssue(payload,secret,signature,delivery,"issues",22,33).Issue!=4) throw new Exception("Incorrect issue");
+MustReject("WEBHOOK_SCOPE",()=>GitHubWebhook.VerifyIssue(payload,secret,signature,delivery,"issues",22,34));
+MustReject("WEBHOOK_AUTH",()=>GitHubWebhook.VerifyIssue([..payload,32],secret,signature,delivery,"issues",22,33));
+Console.WriteLine("PASS signed issue binding");
