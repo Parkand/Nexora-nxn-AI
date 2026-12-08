@@ -26,3 +26,4 @@ dotnet run --project src/CodeFlow.Runner.Desktop
 ```powershell
 Get-Content -Raw samples/preview.json | dotnet run --project tools/Preview -- --manifest
 ```
+در پنجرهٔ بازبینی می‌توانید «اجرای نمونهٔ دو فایلی» را بزنید. دادهٔ نمونه داخل برنامه است: یک فایل متنی را ویرایش و یک فایل مستندات را پیشنهاد می‌کند. با انتخاب هر مسیر، خط‌های اضافه و حذف‌شده را می‌بینید؛ هیچ‌یک روی دیسک نوشته نمی‌شوند.

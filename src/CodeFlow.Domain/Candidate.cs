@@ -10,6 +10,11 @@ public sealed record Candidate(string SnapshotDigest, string CandidateDigest, IR
         IReadOnlySet<string> allow, bool allowDelete = false, ProjectPaths? policy = null)
     {
         var changes = Patch.Preview(source, operations, allow, allowDelete, policy);
+        return FromValidated(source,changes);
+    }
+
+    internal static Candidate FromValidated(IReadOnlyDictionary<string,byte[]> source,IReadOnlyList<Change> changes)
+    {
         var entries = new SortedDictionary<string,string>(StringComparer.Ordinal);
         foreach (var pair in source) entries.Add(pair.Key, Patch.Hash(pair.Value));
         FileEntry[] Manifest() => entries.Select(pair => new FileEntry(pair.Key,pair.Value)).ToArray();

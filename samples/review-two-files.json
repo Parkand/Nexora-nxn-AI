@@ -1,0 +1,8 @@
+{
+  "snapshot": {"src/Message.txt": "aGVsbG8="},
+  "allowedPaths": ["src/Message.txt", "docs/Greeting.md"],
+  "operations": [
+    {"op":"update","path":"src/Message.txt","expectedSha256":"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824","edits":[{"oldText":"hello","newText":"Hello, Nexora!"}]},
+    {"op":"create","path":"docs/Greeting.md","text":"# Greeting\n\nHello, Nexora!\n"}
+  ]
+}

@@ -5,4 +5,5 @@
     <OutputType>WinExe</OutputType>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../CodeFlow.Domain/CodeFlow.Domain.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../samples/review-two-files.json" LogicalName="Nexora.Sample" /></ItemGroup>
 </Project>

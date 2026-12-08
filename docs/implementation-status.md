@@ -1,5 +1,7 @@
 # وضعیت Nexora CodeFlow
 
+Windows desktop preview smoke: invoked the embedded two-file sample through UI Automation, verified two list entries, selected the second and checked its diff path. The CLI verified the same input and rejected a modified base hash. This exercises local review only; it is not an Agent or VM acceptance test.
+
 Build Release, locked restore and the preview CLI smoke passed on Windows with SDK 10.0.103. See README for reproduction. No integrated product criterion has passed yet.
 
 | Criterion | Status | Evidence or missing prerequisite |
