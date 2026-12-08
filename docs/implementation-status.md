@@ -1,0 +1,32 @@
+# وضعیت Nexora CodeFlow
+
+Build Release, locked restore and the preview CLI smoke passed on Windows with SDK 10.0.103. See README for reproduction. No integrated product criterion has passed yet.
+
+| Criterion | Status | Evidence or missing prerequisite |
+|---|---|---|
+| AC-01 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-02 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-03 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-04 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-05 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-06 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-07 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-08 | NOT_RUN | Partial: tests/PatchChecks/Program.cs passes via dotnet run --project tests/PatchChecks. Project policy, unified diff and integration still missing. |
+| AC-09 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-10 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-11 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-12 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-13 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-14 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-15 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-16 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-17 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-18 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-19 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-20 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-21 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-22 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-23 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-24 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-25 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
+| AC-26 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |

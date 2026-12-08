@@ -1,0 +1,16 @@
+# Nexora CodeFlow
+
+این نسخه ابزار توسعه برای پیش‌نمایش تغییرات است. ورودی آن یک تصویر از فایل‌ها، فهرست مسیرهای مجاز و پیشنهاد تغییر است. محتوا و هش قبل و بعد را برمی‌گرداند؛ اگر عملیاتی نامعتبر باشد، کل درخواست رد می‌شود. برنامه فایل‌های پروژهٔ هدف را نمی‌خواند یا تغییر نمی‌دهد.
+
+از پوشهٔ اصلی در PowerShell با SDK ثبت‌شده در global.json:
+
+```powershell
+dotnet restore CodeFlow.slnx --locked-mode
+dotnet build CodeFlow.slnx -c Release --no-restore
+dotnet run --project tests/PatchChecks -c Release --no-build
+Get-Content -Raw samples/preview.json | dotnet run --project tools/Preview -c Release --no-build
+```
+
+The offline developer CLI takes JSON on stdin (1 MiB maximum); snapshot values are base64 bytes. The sample proposes a new file. Matching uses ordinal text against the original bytes decoded as strict UTF-8; existing BOM and untouched line endings survive. Replacements use literal supplied line endings. Empty updates and deletion are rejected by the CLI. Path filtering intentionally accepts only a limited ASCII subset. The caller supplies the allowlist for this developer tool; it is not a production authorization mechanism.
+
+[معیارهای پذیرش](docs/acceptance-matrix.md) · [وضعیت پیاده‌سازی](docs/implementation-status.md)

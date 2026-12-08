@@ -1,0 +1,1 @@
+{"snapshot":{},"allowedPaths":["src/Greeting.cs"],"operations":[{"op":"create","path":"src/Greeting.cs","text":"public record Greeting(string Message);\n"}]}
