@@ -11,7 +11,7 @@ Build Release, locked restore and the preview CLI smoke passed on Windows with S
 | AC-05 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
 | AC-06 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
 | AC-07 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
-| AC-08 | NOT_RUN | Partial: tests/PatchChecks/Program.cs passes via dotnet run --project tests/PatchChecks. Project policy, unified diff and integration still missing. |
+| AC-08 | NOT_RUN | Domain and CLI verified: atomic proposal rejection, protected/denied paths, original-byte hash, binary rejection, unified diff, candidate manifest and deterministic ordering. Run `dotnet run --project tests/PatchChecks`. Persisted ChangeSet/Artifact and server policy integration are missing; the end-to-end criterion has not run. |
 | AC-09 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
 | AC-10 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |
 | AC-11 | NOT_RUN | No end-to-end implementation or acceptance command yet; required scenario in acceptance-matrix.md. |

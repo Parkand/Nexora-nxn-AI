@@ -14,3 +14,15 @@ Get-Content -Raw samples/preview.json | dotnet run --project tools/Preview -c Re
 The offline developer CLI takes JSON on stdin (1 MiB maximum); snapshot values are base64 bytes. The sample proposes a new file. Matching uses ordinal text against the original bytes decoded as strict UTF-8; existing BOM and untouched line endings survive. Replacements use literal supplied line endings. Empty updates and deletion are rejected by the CLI. Path filtering intentionally accepts only a limited ASCII subset. The caller supplies the allowlist for this developer tool; it is not a production authorization mechanism.
 
 [معیارهای پذیرش](docs/acceptance-matrix.md) · [وضعیت پیاده‌سازی](docs/implementation-status.md)
+
+برای دیدن تغییرات در پنجرهٔ ویندوز:
+
+```powershell
+dotnet run --project src/CodeFlow.Runner.Desktop
+```
+
+دکمهٔ «باز کردن پیشنهاد تغییر» فایل نمونهٔ `samples/preview.json` را می‌خواند. این پنجره فقط برای بازبینی محلی است؛ فایل پروژه را تغییر نمی‌دهد. فهرست فایل‌ها و هش نسخهٔ پیشنهادی در ابزار خط فرمان نیز در دسترس است:
+
+```powershell
+Get-Content -Raw samples/preview.json | dotnet run --project tools/Preview -- --manifest
+```

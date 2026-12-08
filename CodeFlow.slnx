@@ -1,1 +1,6 @@
-<Solution><Project Path="src/CodeFlow.Domain/CodeFlow.Domain.csproj" /><Project Path="tools/Preview/Preview.csproj" /><Project Path="tests/PatchChecks/PatchChecks.csproj" /></Solution>
+<Solution>
+  <Project Path="src/CodeFlow.Domain/CodeFlow.Domain.csproj" />
+  <Project Path="src/CodeFlow.Runner.Desktop/CodeFlow.Runner.Desktop.csproj" />
+  <Project Path="tools/Preview/Preview.csproj" />
+  <Project Path="tests/PatchChecks/PatchChecks.csproj" />
+</Solution>
