@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="src/CodeFlow.Domain/CodeFlow.Domain.csproj" />
+  <Project Path="src/CodeFlow.Infrastructure/CodeFlow.Infrastructure.csproj" />
+  <Project Path="tests/StoreChecks/StoreChecks.csproj" />
   <Project Path="src/CodeFlow.Runner.Desktop/CodeFlow.Runner.Desktop.csproj" />
   <Project Path="tools/Preview/Preview.csproj" />
   <Project Path="tests/PatchChecks/PatchChecks.csproj" />

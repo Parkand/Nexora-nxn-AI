@@ -25,10 +25,12 @@ try {
     & (Join-Path $PgBin 'pg_ctl.exe') -D $cluster -l (Join-Path $cluster 'server.log') -o "-p $port -h 127.0.0.1" -w start
     if ($LASTEXITCODE) { throw 'private database start failed' }
     $started = $true
-    foreach ($script in @('deploy/db/001_runs.sql','deploy/db/002_events.sql','deploy/db/003_workflow_versions.sql','deploy/db/004_complete_once.sql','tests/Database/queue.sql','tests/Database/starts.sql')) {
+    foreach ($script in @('deploy/db/001_runs.sql','deploy/db/002_events.sql','deploy/db/003_workflow_versions.sql','deploy/db/004_complete_once.sql','tests/Database/queue.sql','tests/Database/starts.sql','tests/Database/store-fixture.sql')) {
         & (Join-Path $PgBin 'psql.exe') -X -w -v ON_ERROR_STOP=1 -h 127.0.0.1 -p $port -U nexora_test -d postgres -f (Join-Path $repo $script)
         if ($LASTEXITCODE) { throw "database check failed: $script" }
     }
+    & dotnet run -c Release --no-restore --project (Join-Path $repo 'tests/StoreChecks') -- $port
+    if ($LASTEXITCODE) { throw 'C# store integration checks failed' }
 } finally {
     $env:PGPASSWORD = $previous
     if ($started) {

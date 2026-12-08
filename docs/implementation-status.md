@@ -1,5 +1,7 @@
 # وضعیت Nexora CodeFlow
 
+The C# RunStore integration test uses a non-superuser PostgreSQL login and a two-connection pool. Eight concurrent submissions produced one run, two claimants obtained one lease, and four repeated completions returned the same event cursor. A foreign organization could not read the events. These are concurrent clients in one process; process termination and production API authorization are not tested here.
+
 Database checks: scripts/windows/TestDatabase.ps1 runs migrations 001–004 on an isolated PostgreSQL instance. The integration checks cover pinned workflow versions, immutable rows, idempotent run starts, source mismatch, and atomic job completion with replay of a lost response. These are database operations, not a deployed API or durable workflow worker.
 
 Windows desktop preview smoke: invoked the embedded two-file sample through UI Automation, verified two list entries, selected the second and checked its diff path. The CLI verified the same input and rejected a modified base hash. This exercises local review only; it is not an Agent or VM acceptance test.
