@@ -25,7 +25,7 @@ try {
     & (Join-Path $PgBin 'pg_ctl.exe') -D $cluster -l (Join-Path $cluster 'server.log') -o "-p $port -h 127.0.0.1" -w start
     if ($LASTEXITCODE) { throw 'private database start failed' }
     $started = $true
-    foreach ($script in @('deploy/db/001_runs.sql','deploy/db/002_events.sql','deploy/db/003_workflow_versions.sql','deploy/db/004_complete_once.sql','tests/Database/queue.sql','tests/Database/starts.sql','tests/Database/store-fixture.sql')) {
+    foreach ($script in @('deploy/db/001_runs.sql','deploy/db/002_events.sql','deploy/db/003_workflow_versions.sql','deploy/db/004_complete_once.sql','deploy/db/005_cancel_run.sql','deploy/db/006_issue_triggers.sql','deploy/db/007_issue_device_consent.sql','deploy/db/008_device_pairing.sql','tests/Database/queue.sql','tests/Database/starts.sql','tests/Database/store-fixture.sql')) {
         & (Join-Path $PgBin 'psql.exe') -X -w -v ON_ERROR_STOP=1 -h 127.0.0.1 -p $port -U nexora_test -d postgres -f (Join-Path $repo $script)
         if ($LASTEXITCODE) { throw "database check failed: $script" }
     }

@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="src/CodeFlow.Api/CodeFlow.Api.csproj" />
   <Project Path="src/CodeFlow.Domain/CodeFlow.Domain.csproj" />
   <Project Path="src/CodeFlow.Infrastructure/CodeFlow.Infrastructure.csproj" />
   <Project Path="tests/StoreChecks/StoreChecks.csproj" />

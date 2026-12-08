@@ -6,7 +6,7 @@ public readonly record struct ProjectScope(Guid Organization, Guid Project);
 public sealed record JobLease(Guid Run, string Node, long Fence, DateTime DeadlineUtc);
 public sealed record RunEvent(long Cursor, string Kind, DateTime CreatedUtc);
 
-public sealed class RunStore(NpgsqlDataSource source)
+public sealed partial class RunStore(NpgsqlDataSource source)
 {
     private async Task<TResult> Scoped<TResult>(ProjectScope scope, Func<NpgsqlConnection,NpgsqlTransaction,Task<TResult>> operation, CancellationToken cancel)
     {
@@ -43,9 +43,21 @@ public sealed class RunStore(NpgsqlDataSource source)
             return await reader.ReadAsync(cancel) ? new(reader.GetGuid(0),reader.GetString(1),reader.GetInt64(2),reader.GetDateTime(3)) : null;
         },cancel);
 
+    public Task<JobLease?> Renew(ProjectScope scope,Guid worker,JobLease lease,CancellationToken cancel=default)
+        => Scoped<JobLease?>(scope,async (connection,transaction)=>{
+            await using var command=Query(connection,transaction,"select codeflow.renew_job($1,$2,$3,$4,$5)",scope.Project,lease.Run,lease.Node,worker,lease.Fence);
+            return await command.ExecuteScalarAsync(cancel) is DateTime deadline ? lease with {DeadlineUtc=deadline} : null;
+        },cancel);
+
     public Task<long?> Complete(ProjectScope scope,Guid worker,JobLease lease,bool passed,CancellationToken cancel=default)
         => Scoped<long?>(scope,async (connection,transaction)=>{
             await using var command=Query(connection,transaction,"select codeflow.complete_job($1,$2,$3,$4,$5,$6)",scope.Project,lease.Run,lease.Node,worker,lease.Fence,passed);
+            return await command.ExecuteScalarAsync(cancel) is long cursor ? cursor : null;
+        },cancel);
+
+    public Task<long?> Cancel(ProjectScope scope,Guid run,Guid actor,Guid operation,string reason,CancellationToken cancel=default)
+        => Scoped<long?>(scope,async (connection,transaction)=>{
+            await using var command=Query(connection,transaction,"select codeflow.cancel_run($1,$2,$3,$4,$5)",scope.Project,run,actor,operation,reason);
             return await command.ExecuteScalarAsync(cancel) is long cursor ? cursor : null;
         },cancel);
 
